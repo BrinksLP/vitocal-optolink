@@ -1,0 +1,472 @@
+# Waermepumpe Optolink (Viessmann Vitocal 222-S). Standard: nur lesen.
+# Board: Waveshare ESP32-C3-Zero. Verkabelung: IR-LED an GPIO2 (TX), Fototransistor an GPIO5 (RX).
+esphome:
+  name: waermepumpe-optolink
+  friendly_name: Waermepumpe Optolink
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/SoulSolistice/esphome_vitohome
+      ref: main
+    components: [vitohome]
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+  ap:
+    ssid: "Waermepumpe Fallback"
+    password: !secret fallback_password
+
+captive_portal:
+
+sensor:
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Aussentemperatur"
+    address: 0x0101
+    length: 2
+    converter: div10
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Vorlauf Heizung"
+    address: 0x0105
+    length: 2
+    converter: div10
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Ruecklauf Heizung"
+    address: 0x0106
+    length: 2
+    converter: div10
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Warmwasser oben"
+    address: 0x010D
+    length: 2
+    converter: div10
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Luft Eintritt"
+    address: 0x0103
+    length: 2
+    converter: div10
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Vorlauf Soll HK1"
+    address: 0x1800
+    length: 2
+    converter: div10
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Raumtemperatur"
+    address: 0x0116
+    length: 2
+    converter: div10
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    device_class: temperature
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizleistung (Test)"
+    address: 0x16A0
+    length: 4
+    converter: noconv
+    accuracy_decimals: 0
+    unit_of_measurement: "W"
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Elektrische Leistung (Test)"
+    address: 0x16A4
+    length: 4
+    converter: noconv
+    accuracy_decimals: 0
+    unit_of_measurement: "W"
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Sekundaerpumpe Stunden"
+    address: 0x0584
+    length: 4
+    converter: sec2hour
+    accuracy_decimals: 1
+    unit_of_measurement: "h"
+    state_class: total_increasing
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizkreispumpe Stunden"
+    address: 0x058D
+    length: 4
+    converter: sec2hour
+    accuracy_decimals: 1
+    unit_of_measurement: "h"
+    state_class: total_increasing
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Abtauung (Rohwert)"
+    address: 0xB446
+    length: 1
+    converter: noconv
+    accuracy_decimals: 0
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizkurve Neigung"
+    address: 0x2007
+    length: 2
+    converter: div10
+    accuracy_decimals: 1
+    icon: "mdi:chart-bell-curve-cumulative"
+    entity_category: diagnostic
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizkurve Niveau"
+    address: 0x2006
+    length: 2
+    converter: div10
+    unit_of_measurement: "K"
+    accuracy_decimals: 1
+    icon: "mdi:chart-bell-curve-cumulative"
+    entity_category: diagnostic
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Verdichter Stunden"
+    address: 0x0580
+    length: 4
+    converter: sec2hour
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    accuracy_decimals: 0
+    update_interval: 600s
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizstab Stufe 1 Stunden"
+    address: 0x0588
+    length: 4
+    converter: sec2hour
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    accuracy_decimals: 0
+    update_interval: 600s
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizstab Stufe 2 Stunden"
+    address: 0x0589
+    length: 4
+    converter: sec2hour
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    accuracy_decimals: 0
+    update_interval: 600s
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Verdichter Starts"
+    address: 0x0500
+    length: 4
+    converter: noconv
+    accuracy_decimals: 0
+    update_interval: 600s
+    state_class: total_increasing
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizstab Stufe 1 Starts"
+    address: 0x0508
+    length: 4
+    converter: noconv
+    accuracy_decimals: 0
+    update_interval: 600s
+    state_class: total_increasing
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizstab Stufe 2 Starts"
+    address: 0x0509
+    length: 4
+    converter: noconv
+    accuracy_decimals: 0
+    update_interval: 600s
+    state_class: total_increasing
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Waerme Heizen"
+    address: 0x1640
+    length: 4
+    converter: noconv
+    accuracy_decimals: 1
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    filters:
+      - multiply: 0.1
+    update_interval: 600s
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Waerme Warmwasser"
+    address: 0x1650
+    length: 4
+    converter: noconv
+    accuracy_decimals: 1
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    filters:
+      - multiply: 0.1
+    update_interval: 600s
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Strom Heizen"
+    address: 0x1660
+    length: 4
+    converter: noconv
+    accuracy_decimals: 1
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    filters:
+      - multiply: 0.1
+    update_interval: 600s
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Strom Warmwasser"
+    address: 0x1670
+    length: 4
+    converter: noconv
+    accuracy_decimals: 1
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    filters:
+      - multiply: 0.1
+    update_interval: 600s
+  - platform: vitohome
+    vitohome_id: vito
+    name: "JAZ gesamt"
+    address: 0x1680
+    length: 1
+    converter: div10
+    accuracy_decimals: 1
+    update_interval: 600s
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "JAZ Heizen"
+    address: 0x1681
+    length: 1
+    converter: div10
+    accuracy_decimals: 1
+    update_interval: 600s
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "JAZ Warmwasser"
+    address: 0x1682
+    length: 1
+    converter: div10
+    accuracy_decimals: 1
+    update_interval: 600s
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Verdichter Frequenz"
+    address: 0x1A54
+    length: 1
+    converter: noconv
+    accuracy_decimals: 0
+    unit_of_measurement: "Hz"
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Raum Soll"
+    address: 0xB030
+    length: 8
+    converter: div10
+    accuracy_decimals: 1
+    byte_offset: 2
+    byte_length: 2
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Warmwasser Soll"
+    address: 0xB034
+    length: 8
+    converter: div10
+    accuracy_decimals: 1
+    byte_offset: 2
+    byte_length: 2
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+  - platform: wifi_signal
+    name: "WLAN Signal"
+    update_interval: 30s
+  - platform: uptime
+    name: "Laufzeit"
+
+binary_sensor:
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Verdichter"
+    address: 0xB443
+    length: 1
+    bit_mask: 0xFF
+    device_class: running
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Sekundaerpumpe"
+    address: 0x0484
+    length: 1
+    bit_mask: 0x01
+    device_class: running
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Zirkulationspumpe"
+    address: 0x0490
+    length: 1
+    bit_mask: 0x01
+    device_class: running
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Umschaltventil Warmwasser"
+    address: 0x0494
+    length: 1
+    bit_mask: 0x01
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Sammelstoerung"
+    address: 0x0491
+    length: 1
+    bit_mask: 0x01
+    device_class: problem
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizkreispumpe"
+    address: 0x048D
+    length: 1
+    bit_mask: 0x01
+    device_class: running
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Ventilator"
+    address: 0x0480
+    length: 1
+    bit_mask: 0x01
+    device_class: running
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizstab Stufe 1"
+    address: 0x0488
+    length: 1
+    bit_mask: 0x01
+    device_class: running
+  - platform: vitohome
+    vitohome_id: vito
+    name: "Heizstab Stufe 2"
+    address: 0x0489
+    length: 1
+    bit_mask: 0x01
+    device_class: running
+  - platform: vitohome
+    vitohome_id: vito
+    type: connectivity
+    name: "Optolink Verbindung"
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP-Adresse"
+
+uart:
+  - id: uart_optolink
+    rx_pin: GPIO05
+    tx_pin: GPIO02
+    baud_rate: 4800
+    data_bits: 8
+    parity: EVEN
+    stop_bits: 2
+
+vitohome:
+  id: vito
+  uart_id: uart_optolink
+  protocol: P300
+  update_interval: 60s
+  # identify_device (Standard: an) schreibt beim Start die Geraete-ID ins Log
+
+# OPTIONAL: Schreiben auf die Regelung. Standard ist NUR LESEN.
+# Zum Aktivieren die Kommentarzeichen entfernen (auf eigene Gefahr).
+# number:
+#   - platform: vitohome
+#     vitohome_id: vito
+#     name: "Raum Soll normal"
+#     address: 0x2000
+#     length: 2
+#     converter: div10
+#     unit_of_measurement: "°C"
+#     device_class: temperature
+#     min_value: 10
+#     max_value: 30
+#     step: 1
+#     mode: box
+#     update_interval: 600s
+#   - platform: vitohome
+#     vitohome_id: vito
+#     name: "Raum Soll reduziert"
+#     address: 0x2001
+#     length: 2
+#     converter: div10
+#     unit_of_measurement: "°C"
+#     device_class: temperature
+#     min_value: 10
+#     max_value: 30
+#     step: 1
+#     mode: box
+#     update_interval: 600s
+
+packages:
+  extra: !include wp_extra.yaml
