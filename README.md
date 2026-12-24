@@ -29,6 +29,7 @@ Ein Klecks Heißkleber hält die Dioden im Halter. (Voraussetzung: ESP32 mit sch
 | Steckbrett | 170 Kontakte |
 | Kabel | Dupont-Steckkabel Stecker-Buchse, plus eine Drahtbrücke |
 | USB-C-Kabel | ein **Datenkabel** (reine Ladekabel gehen nicht) |
+| Magnete | 8 Stück Neodym, 4 × 2 mm, für die Taschen in der Blende (mit etwas Sekundenkleber fixiert, schauen rund 0,2 mm heraus) |
 
 ![ESP32-C3-Zero](bilder/esp32_c3_zero.jpg)
 
