@@ -31,6 +31,8 @@ Löten ist für die Schaltung nicht nötig, wenn die Stiftleisten am ESP32 schon
 
 Datei: [`3d/viessmann-sensorbox.3mf`](3d/viessmann-sensorbox.3mf) (Bambu Studio)
 
+Eigener Entwurf, mit Hilfe von Claude verbessert.
+
 Teile: Gehäuse, Deckel, Blende, drei Steckclips.
 Gedruckt mit: PLA, 0,4-mm-Düse, 0,2 mm Schichthöhe, 2 bis 3 Wände, ohne Stützen.
 
