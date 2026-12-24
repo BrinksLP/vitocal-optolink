@@ -8,7 +8,7 @@ Andere Anlagen können andere Adressen brauchen.
 
 > **Auf eigene Gefahr.** Kein Projekt von Viessmann. Standardmäßig wird nur gelesen.
 
-![Optolink an der Regelung](bilder/waermepumpe_front.jpg)
+<img src="bilder/box_an_der_waermepumpe.jpg" alt="Fertige Sensorbox an der Vitocal 222-S" width="500">
 
 ## Einkaufsliste
 
@@ -34,7 +34,9 @@ Datei: [`3d/viessmann-sensorbox.3mf`](3d/viessmann-sensorbox.3mf) (Bambu Studio)
 Teile: Gehäuse, Deckel, Blende, drei Steckclips.
 Gedruckt mit: PLA, 0,4-mm-Düse, 0,2 mm Schichthöhe, 2 bis 3 Wände, ohne Stützen.
 
-![Druckteile](bilder/3d_teile.png)
+![Zusammengebaute Box](bilder/box_zusammengebaut.jpg)
+
+![Alle Teile auseinandergezogen](bilder/box_explosion.jpg)
 
 ## Verkabelung
 
@@ -50,6 +52,8 @@ Gedruckt mit: PLA, 0,4-mm-Düse, 0,2 mm Schichthöhe, 2 bis 3 Wände, ohne Stüt
 Achtung: Beim SFH 309 FA ist das **kurze** Bein der Collector. Die 5V-Reihe wird nicht benutzt.
 
 ## Position an der Regelung
+
+![Die Schnittstelle ohne Box](bilder/waermepumpe_front.jpg)
 
 Links und rechts vom „V“ sitzen zwei Punkte:
 
