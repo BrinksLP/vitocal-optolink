@@ -10,6 +10,13 @@ Andere Anlagen können andere Adressen brauchen.
 
 <img src="bilder/box_an_der_waermepumpe.jpg" alt="Fertige Sensorbox an der Vitocal 222-S" width="500">
 
+## Ganz ohne Löten
+
+Alles ist nur gesteckt: ESP32 und Widerstände auf dem Steckbrett, die Kabelbuchsen direkt auf den Beinchen der beiden Dioden.
+Ein Klecks Heißkleber hält die Dioden im Halter. (Voraussetzung: ESP32 mit schon angelöteten Stiftleisten.)
+
+<img src="bilder/aufbau_loetfrei.jpg" alt="Loetfreier Aufbau an der Regelung" width="500">
+
 ## Einkaufsliste
 
 | Teil | Angabe |
@@ -22,8 +29,6 @@ Andere Anlagen können andere Adressen brauchen.
 | Steckbrett | 170 Kontakte |
 | Kabel | Dupont-Steckkabel Stecker-Buchse, plus eine Drahtbrücke |
 | USB-C-Kabel | ein **Datenkabel** (reine Ladekabel gehen nicht) |
-
-Löten ist für die Schaltung nicht nötig, wenn die Stiftleisten am ESP32 schon dran sind.
 
 ![ESP32-C3-Zero](bilder/esp32_c3_zero.jpg)
 
