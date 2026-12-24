@@ -17,6 +17,8 @@ Ein Klecks Heißkleber hält die Dioden im Halter. (Voraussetzung: ESP32 mit sch
 
 <img src="bilder/aufbau_loetfrei.jpg" alt="Loetfreier Aufbau an der Regelung" width="500">
 
+*Auf dem Foto: die erste Testversion, noch ohne Deckel.*
+
 ## Einkaufsliste
 
 | Teil | Angabe |
