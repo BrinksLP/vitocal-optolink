@@ -1,7 +1,13 @@
-# Viessmann Vitocal 222-S lokal in Home Assistant (Optolink + ESP32-C3)
+# Viessmann Optolink ohne Löten (mit 3D-Box für die Vitocal 222-S)
 
-Werte der Wärmepumpe direkt über die optische Schnittstelle (Optolink) auslesen.
-Ohne Cloud, ohne Vitoconnect. Dazu eine 3D-gedruckte Sensorbox, die an die Regelung passt.
+Eine Ergänzung zum Hauptprojekt **[esphome_vitohome](https://github.com/SoulSolistice/esphome_vitohome)**.
+Dort steckt die eigentliche Arbeit: Es liest Viessmann-Geräte über die optische Schnittstelle (Optolink) lokal in Home Assistant ein.
+Fragen zur Software und zu Datenpunkten sind dort richtig.
+
+Hier geht es nur um zwei Dinge:
+
+1. **Den Lesekopf ohne Löten bauen.** Das sollte auch bei anderen Viessmann-Geräten mit Optolink funktionieren, getestet ist es aber nur an der Vitocal 222-S.
+2. **Eine 3D-gedruckte Box**, die nur an die Regelung dieser Wärmepumpe passt. Für andere Geräte braucht man einen eigenen Halter.
 
 **Getestet nur mit:** Vitocal 222-S, Regelung Vitotronic 200 **WO1C** (Geräte-ID `0x204D`, CU401B_S), Protokoll P300.
 Andere Anlagen können andere Adressen brauchen.
@@ -79,7 +85,8 @@ Links und rechts vom „V“ sitzen zwei Punkte:
 3. [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) als Vorlage für die eigene `secrets.yaml` nehmen.
 4. Das erste Mal per USB flashen, danach über WLAN.
 
-Die Kommunikation übernimmt [esphome_vitohome](https://github.com/SoulSolistice/esphome_vitohome).
+Die Kommunikation übernimmt [esphome_vitohome](https://github.com/SoulSolistice/esphome_vitohome). Die Dateien hier sind unsere Konfiguration für die Vitocal 222-S als Beispiel.
+Für andere Geräte die passenden Datenpunkte aus dem Hauptprojekt nehmen.
 
 Schreiben (Raum-Solltemperaturen) ist in der YAML **auskommentiert**. Wer es aktiviert: selten schreiben, keine Automatik, die ständig schreibt.
 
