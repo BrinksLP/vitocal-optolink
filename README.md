@@ -10,9 +10,8 @@ Hier geht es nur um zwei Dinge:
 2. **Eine 3D-gedruckte Box**, die nur an die Regelung dieser Wärmepumpe passt. Für andere Geräte braucht man einen eigenen Halter.
 
 **Getestet nur mit:** Vitocal 222-S, Regelung Vitotronic 200 **WO1C** (Geräte-ID `0x204D`, CU401B_S), Protokoll P300.
-Andere Anlagen können andere Adressen brauchen.
 
-> **Auf eigene Gefahr.** Kein Projekt von Viessmann. Standardmäßig wird nur gelesen.
+> **Auf eigene Gefahr.** Kein Projekt von Viessmann.
 
 <img src="bilder/box_an_der_waermepumpe.jpg" alt="Fertige Sensorbox an der Vitocal 222-S" width="500">
 
@@ -78,35 +77,16 @@ Links und rechts vom „V“ sitzen zwei Punkte:
 
 ![Nahaufnahme](bilder/optolink_nah.jpg)
 
-## Software
+## Software und Home Assistant
 
-1. In Home Assistant die App **ESPHome Device Builder** installieren.
-2. [`esphome/waermepumpe-optolink.yaml`](esphome/waermepumpe-optolink.yaml) und [`esphome/wp_extra.yaml`](esphome/wp_extra.yaml) in den ESPHome-Ordner kopieren.
-3. [`esphome/secrets.example.yaml`](esphome/secrets.example.yaml) als Vorlage für die eigene `secrets.yaml` nehmen.
-4. Das erste Mal per USB flashen, danach über WLAN.
-
-Die Kommunikation übernimmt [esphome_vitohome](https://github.com/SoulSolistice/esphome_vitohome). Die Dateien hier sind unsere Konfiguration für die Vitocal 222-S als Beispiel.
-Für andere Geräte die passenden Datenpunkte aus dem Hauptprojekt nehmen.
-
-Schreiben (Raum-Solltemperaturen) ist in der YAML **auskommentiert**. Wer es aktiviert: selten schreiben, keine Automatik, die ständig schreibt.
-
-## Dashboard-Karten (optional)
-
-Im Ordner `karte/`. Nach `/config/www/waermepumpe/` kopieren und als Ressource (JavaScript-Modul) eintragen.
-Die Karten erwarten die Entitätsnamen aus dieser YAML. Zusätzliche Helfer (Tageswerte, COP) sind nicht enthalten.
-
-## Bekannte Einschränkungen
-
-- Die Energiezähler der Regelung ändern sich bei uns nur sehr selten.
-- „Heizleistung (Test)“ und „Elektrische Leistung (Test)“ wirken plausibel, sind aber nicht nachgemessen.
-- „Verdichter Frequenz“ ist ungeprüft.
+Das macht das Hauptprojekt [esphome_vitohome](https://github.com/SoulSolistice/esphome_vitohome), dort steht auch die Anleitung dazu.
+Beim Einrichten nur diese zwei Anschlüsse passend zum Aufbau oben eintragen: **TX = GPIO2**, **RX = GPIO5**.
 
 ## Danke
 
-- [esphome_vitohome](https://github.com/SoulSolistice/esphome_vitohome) (GPL-3.0), Datenpunkt-Katalog und Komponente
+- [esphome_vitohome](https://github.com/SoulSolistice/esphome_vitohome), die Software
 - [JuergenLeber/home-assistant-optolink](https://github.com/JuergenLeber/home-assistant-optolink), Schaltungsidee
-- [Vitocal Card](https://github.com/Flost42600/vitocal-card) von Flost42600 (MIT), Basis der Übersichtskarte
 
 ## Lizenz
 
-[MIT](LICENSE). Ausnahme: [`esphome/wp_extra.yaml`](esphome/wp_extra.yaml) steht unter [GPL-3.0](esphome/LICENSE-GPL-3.0.txt), weil sie aus dem Katalog von esphome_vitohome erzeugt ist. Die Übersichtskarte enthält den MIT-Hinweis der Vitocal Card im Dateikopf.
+[MIT](LICENSE)
